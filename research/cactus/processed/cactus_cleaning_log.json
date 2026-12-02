@@ -1,0 +1,28 @@
+{
+    "dataset": "CACTUS",
+    "source_file": "research\\cactus\\raw\\cactus.json",
+    "processed_file": "research\\cactus\\processed\\cactus_cleaned.json",
+    "records_processed": 31577,
+    "records_modified": 23,
+    "technique_label_corrections": {
+        "Effciency Evaluation -> Efficiency Evaluation": 3,
+        "Problem-solving Skills Training -> Problem-Solving Skills Training": 3,
+        "Alternative Perspective. -> Alternative Perspective": 2,
+        "Chaging Rule to Wishes -> Changing Rules to Wishes": 2,
+        "Changing Rules to Wishes. -> Changing Rules to Wishes": 3,
+        "Alternaitve Perspective -> Alternative Perspective": 2,
+        "Efficieny Evaluation -> Efficiency Evaluation": 2,
+        "Alternative perspective -> Alternative Perspective": 3,
+        "Reality testing -> Reality Testing": 3
+    },
+    "original_unique_technique_labels": 34,
+    "cleaned_unique_technique_labels": 25,
+    "ambiguous_labels_left_unchanged": [
+        "Behavior Experiment",
+        "Behavioral Experiment",
+        "Alternate Perspective",
+        "Reframes: Alternative Perspective",
+        "compound technique labels"
+    ],
+    "raw_dataset_modified": false
+}

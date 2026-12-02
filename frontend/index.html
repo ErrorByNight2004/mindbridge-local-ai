@@ -882,12 +882,20 @@
                     <div style="font-weight:600;font-size:14px;margin-bottom:4px;">TXT</div>
                     <div style="font-size:11px;color:var(--gray);" data-i18n-html="download_txt_desc">Текстовый файл<br>со всеми данными</div>
                 </button>
+                <button onclick="downloadAsExcel()"
+                    style="flex:1;border:1.5px solid var(--border);background:var(--panel);border-radius:12px;padding:20px 10px;cursor:pointer;text-align:center;transition:all 0.2s;"
+                    onmouseover="this.style.borderColor='var(--accent)'"
+                    onmouseout="this.style.borderColor='var(--border)'">
+                    <i data-lucide="file-spreadsheet" style="width:28px;display:block;margin:0 auto 8px;color:var(--accent)"></i>
+                    <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Excel</div>
+                    <div style="font-size:11px;color:var(--gray);">Organised workbook<br>with all records</div>
+                </button>
             </div>
         </div>
     </div>
 
     <script src="js/ui.js?v=25"></script>
-    <script src="js/report.js?v=3"></script>
+    <script src="js/report.js?v=4"></script>
     <script src="js/chat_manager.js?v=6"></script>
     <script src="js/cbt_tools.js?v=14"></script>
     <script src="js/main.js?v=5"></script>

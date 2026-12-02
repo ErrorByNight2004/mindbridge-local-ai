@@ -16,14 +16,15 @@ import sys
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException  # noqa: E402
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException, Request  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
-from fastapi.responses import PlainTextResponse, Response  # noqa: E402
+from fastapi.responses import PlainTextResponse, Response, StreamingResponse  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 from src.llm.ollama_client import OllamaClient, ContentCleaner  # noqa: E402
 from src.utils.db import SQLiteSessionManager  # noqa: E402
+from src.utils.excel_export import build_excel_workbook  # noqa: E402
 from src.rag.knowledge_base import SemanticRAG  # noqa: E402
 from src.prompts.templates import PromptManager  # noqa: E402
 from src.memory.summarizer import MemorySummarizer  # noqa: E402
@@ -55,7 +56,10 @@ SCORE_THRESHOLD = float(os.getenv("RAG_SCORE_THRESHOLD", str(DEFAULT_SCORE_THRES
 LLM_OPTIONS = {
     "temperature": model_config["qwen"]["temperature"],
     "top_p": model_config["qwen"]["top_p"],
-    "num_predict": model_config["qwen"]["max_tokens"],
+    "num_predict": 512,
+    "num_gpu": 0,
+    "num_ctx": 1024,
+    "num_batch": 128,
 }
 
 KNOWLEDGE_BASE_DIR = Path(__file__).parent.parent / "knowledge_base"
@@ -1318,6 +1322,26 @@ async def health():
         "rag": kb.get_status(),
     }
 
+
+@app.post("/api/export/excel")
+async def export_excel(request: Request):
+    """Export SQLite records and browser-local snapshots as an Excel workbook."""
+    from io import BytesIO
+
+    try:
+        browser_data = await request.json()
+        if not isinstance(browser_data, dict):
+            browser_data = {}
+        workbook_bytes = build_excel_workbook(sessions.db_path, browser_data)
+        filename = f"MindBridge_Export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
+        return StreamingResponse(
+            BytesIO(workbook_bytes),
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
+    except Exception as exc:
+        print(f"[Excel Export] Failed: {exc}")
+        raise HTTPException(status_code=500, detail="Could not create the Excel export.") from exc
 
 @app.get("/api/report/{session_id}")
 async def get_session_report(session_id: str):

@@ -305,3 +305,75 @@ window.addEventListener('load', () => {
 
 window.downloadAsPDF = downloadAsPDF;
 window.downloadAsTXT = downloadAsTXT;
+// Excel export: SQLite data plus browser-local snapshots.
+function _readExportLocalStorage(key) {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        console.warn('MindBridge export: could not read local key:', key, error);
+        return [];
+    }
+}
+
+async function downloadAsExcel() {
+    const browserData = {
+        assessments: [],
+        mood: _readExportLocalStorage('moodLog'),
+        sleep: _readExportLocalStorage('sleepLog'),
+        activities: _readExportLocalStorage('activities')
+    };
+
+    const historyPattern = /^session:(.*):(phqHistory|gadHistory|esteemHistory)$/;
+    for (let index = 0; index < localStorage.length; index++) {
+        const key = localStorage.key(index);
+        if (!key) continue;
+        const match = key.match(historyPattern);
+        if (!match) continue;
+
+        const sessionId = match[1];
+        const historyType = match[2];
+        _readExportLocalStorage(key).forEach(entry => {
+            const record = entry && typeof entry === 'object' ? entry : { value: entry };
+            browserData.assessments.push({
+                session_id: sessionId,
+                assessment_type: historyType,
+                ...record
+            });
+        });
+    }
+
+    try {
+        const response = await fetch(API + '/api/export/excel', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(browserData)
+        });
+
+        if (!response.ok) {
+            let message = 'Excel export failed. Please try again.';
+            try {
+                const errorBody = await response.json();
+                if (errorBody && errorBody.detail) message = errorBody.detail;
+            } catch (_) {}
+            throw new Error(message);
+        }
+
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const dateStamp = new Date().toISOString().replace(/[:.]/g, '-');
+        link.href = objectUrl;
+        link.download = `MindBridge_Export_${dateStamp}.xlsx`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+        closeModal('downloadModal');
+    } catch (error) {
+        console.error('MindBridge Excel export error:', error);
+        alert(error.message || 'Could not export the Excel workbook. Check that MindBridge is running.');
+    }
+}
+
+window.downloadAsExcel = downloadAsExcel;

@@ -38,3 +38,11 @@ logs/
 # Local frontend backups
 frontend/js/app_backup.js
 frontend/js/cbt_tools_fixed.js
+
+# CACTUS research - keep source and processed datasets local
+research/cactus/raw/
+research/cactus/processed/cactus_cleaned.json
+
+# Local backups must never be committed
+backups/
+*.backup

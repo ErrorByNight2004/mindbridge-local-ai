@@ -1,0 +1,164 @@
+{
+    "dataset": "CACTUS",
+    "source_file": "cactus.json",
+    "total_records": 31577,
+    "unique_records": 31577,
+    "exact_duplicates": 0,
+    "malformed_records": 0,
+    "field_quality": {
+        "thought": {
+            "present": 31577,
+            "absent": 0,
+            "empty": 0,
+            "types": {
+                "str": 31577
+            }
+        },
+        "patterns": {
+            "present": 31577,
+            "absent": 0,
+            "empty": 0,
+            "types": {
+                "list": 31577
+            }
+        },
+        "cbt_technique": {
+            "present": 31577,
+            "absent": 0,
+            "empty": 0,
+            "types": {
+                "str": 31577
+            }
+        },
+        "cbt_plan": {
+            "present": 31577,
+            "absent": 0,
+            "empty": 0,
+            "types": {
+                "str": 31577
+            }
+        },
+        "dialogue": {
+            "present": 31577,
+            "absent": 0,
+            "empty": 0,
+            "types": {
+                "str": 31577
+            }
+        },
+        "attitude": {
+            "present": 31577,
+            "absent": 0,
+            "empty": 0,
+            "types": {
+                "str": 31577
+            }
+        },
+        "intake_form": {
+            "present": 31577,
+            "absent": 0,
+            "empty": 0,
+            "types": {
+                "str": 31577
+            }
+        }
+    },
+    "string_length_statistics": {
+        "thought": {
+            "count": 31577,
+            "total": 2816248,
+            "min": 26,
+            "max": 267,
+            "average": 89.19
+        },
+        "cbt_technique": {
+            "count": 31577,
+            "total": 623367,
+            "min": 9,
+            "max": 65,
+            "average": 19.74
+        },
+        "cbt_plan": {
+            "count": 31577,
+            "total": 43284814,
+            "min": 82,
+            "max": 2782,
+            "average": 1370.77
+        },
+        "dialogue": {
+            "count": 31577,
+            "total": 151056317,
+            "min": 3040,
+            "max": 7993,
+            "average": 4783.75
+        },
+        "attitude": {
+            "count": 31577,
+            "total": 241734,
+            "min": 7,
+            "max": 8,
+            "average": 7.66
+        },
+        "intake_form": {
+            "count": 31577,
+            "total": 56294200,
+            "min": 1237,
+            "max": 2348,
+            "average": 1782.76
+        }
+    },
+    "cognitive_distortion_counts": {
+        "overgeneralization": 20353,
+        "jumping to conclusions: fortune-telling": 14969,
+        "personalization": 14405,
+        "mental filtering": 13981,
+        "labeling and mislabeling": 13370,
+        "catastrophizing": 12249,
+        "discounting the positive": 11914,
+        "black-and-white or polarized thinking / all or nothing thinking": 11439,
+        "jumping to conclusions: mind reading": 8821,
+        "none": 1898,
+        "should statements": 1289
+    },
+    "cbt_technique_counts": {
+        "Alternative Perspective": 8916,
+        "Reality Testing": 7789,
+        "Behavior Experiment": 4963,
+        "Decatastrophizing": 4477,
+        "Efficiency Evaluation": 2067,
+        "Changing Rules to Wishes": 1252,
+        "Problem-Solving Skills Training": 1108,
+        "Evidence-Based Questioning": 339,
+        "Pros and Cons Analysis": 169,
+        "Activity Scheduling": 150,
+        "Self-Assertiveness Training": 112,
+        "Thought Experiment": 85,
+        "Continuum Technique": 35,
+        "Behavioral Experiment": 23,
+        "Systematic Exposure": 18,
+        "Safety Behaviors Elimination": 13,
+        "Reframing": 12,
+        "Practice of Assertive Conversation Skills": 7,
+        "Effciency Evaluation": 3,
+        "Reframing Catastrophizing Thoughts": 3,
+        "Problem-solving Skills Training": 3,
+        "Reframes: Alternative Perspective": 3,
+        "Changing Rules to Wishes.": 3,
+        "Alternate Perspective": 3,
+        "Alternative perspective": 3,
+        "Reality testing": 3,
+        "Positive Reframing": 3,
+        "Empathy Building": 3,
+        "Role-playing and Simulation": 2,
+        "Alternative Perspective.": 2,
+        "Chaging Rule to Wishes": 2,
+        "-Decatastrophizing \n-Alternative Perspective \n-Thought Experiment": 2,
+        "Alternaitve Perspective": 2,
+        "Efficieny Evaluation": 2
+    },
+    "attitude_counts": {
+        "positive": 11226,
+        "neutral": 10882,
+        "negative": 9469
+    }
+}

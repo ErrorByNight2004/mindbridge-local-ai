@@ -1,0 +1,76 @@
+{
+    "dataset": "CACTUS",
+    "records_analysed": 31577,
+    "cognitive_distortion_occurrences": {
+        "overgeneralization": 20353,
+        "jumping to conclusions: fortune-telling": 14969,
+        "personalization": 14405,
+        "mental filtering": 13981,
+        "labeling and mislabeling": 13370,
+        "catastrophizing": 12249,
+        "discounting the positive": 11914,
+        "black-and-white or polarized thinking / all or nothing thinking": 11439,
+        "jumping to conclusions: mind reading": 8821,
+        "none": 1898,
+        "should statements": 1289
+    },
+    "cbt_technique_records": {
+        "Alternative Perspective": 8923,
+        "Reality Testing": 7792,
+        "Behavior Experiment": 4963,
+        "Decatastrophizing": 4477,
+        "Efficiency Evaluation": 2072,
+        "Changing Rules to Wishes": 1257,
+        "Problem-Solving Skills Training": 1111,
+        "Evidence-Based Questioning": 339,
+        "Pros and Cons Analysis": 169,
+        "Activity Scheduling": 150,
+        "Self-Assertiveness Training": 112,
+        "Thought Experiment": 85,
+        "Continuum Technique": 35,
+        "Behavioral Experiment": 23,
+        "Systematic Exposure": 18,
+        "Safety Behaviors Elimination": 13,
+        "Reframing": 12,
+        "Practice of Assertive Conversation Skills": 7,
+        "Reframing Catastrophizing Thoughts": 3,
+        "Reframes: Alternative Perspective": 3,
+        "Alternate Perspective": 3,
+        "Positive Reframing": 3,
+        "Empathy Building": 3,
+        "Role-playing and Simulation": 2,
+        "-Decatastrophizing \n-Alternative Perspective \n-Thought Experiment": 2
+    },
+    "attitude_distribution": {
+        "Negative": 9469,
+        "Neutral": 10882,
+        "Positive": 11226
+    },
+    "thought_length_statistics": {
+        "count": 31577,
+        "min": 26,
+        "max": 267,
+        "mean": 89.19,
+        "median": 84.0,
+        "p90": 126.0
+    },
+    "dialogue_length_statistics": {
+        "count": 31577,
+        "min": 3040,
+        "max": 7993,
+        "mean": 4783.75,
+        "median": 4755.0,
+        "p90": 5418.0
+    },
+    "patterns_per_record": {
+        "8": 295,
+        "4": 8876,
+        "6": 3190,
+        "5": 5748,
+        "2": 4102,
+        "3": 7256,
+        "7": 1121,
+        "1": 972,
+        "9": 17
+    }
+}

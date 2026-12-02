@@ -1,0 +1,73 @@
+{
+    "total_records": 31577,
+    "blank_text_fields": {},
+    "empty_pattern_lists": 0,
+    "invalid_pattern_entries": 0,
+    "unexpected_attitudes": {},
+    "unique_technique_labels": 34,
+    "unique_pattern_labels": 11,
+    "technique_label_frequencies": {
+        "Alternative Perspective": 8916,
+        "Reality Testing": 7789,
+        "Behavior Experiment": 4963,
+        "Decatastrophizing": 4477,
+        "Efficiency Evaluation": 2067,
+        "Changing Rules to Wishes": 1252,
+        "Problem-Solving Skills Training": 1108,
+        "Evidence-Based Questioning": 339,
+        "Pros and Cons Analysis": 169,
+        "Activity Scheduling": 150,
+        "Self-Assertiveness Training": 112,
+        "Thought Experiment": 85,
+        "Continuum Technique": 35,
+        "Behavioral Experiment": 23,
+        "Systematic Exposure": 18,
+        "Safety Behaviors Elimination": 13,
+        "Reframing": 12,
+        "Practice of Assertive Conversation Skills": 7,
+        "Effciency Evaluation": 3,
+        "Reframing Catastrophizing Thoughts": 3,
+        "Problem-solving Skills Training": 3,
+        "Reframes: Alternative Perspective": 3,
+        "Changing Rules to Wishes.": 3,
+        "Alternate Perspective": 3,
+        "Alternative perspective": 3,
+        "Reality testing": 3,
+        "Positive Reframing": 3,
+        "Empathy Building": 3,
+        "Role-playing and Simulation": 2,
+        "Alternative Perspective.": 2,
+        "Chaging Rule to Wishes": 2,
+        "-Decatastrophizing \n-Alternative Perspective \n-Thought Experiment": 2,
+        "Alternaitve Perspective": 2,
+        "Efficieny Evaluation": 2
+    },
+    "pattern_label_frequencies": {
+        "overgeneralization": 20353,
+        "jumping to conclusions: fortune-telling": 14969,
+        "personalization": 14405,
+        "mental filtering": 13981,
+        "labeling and mislabeling": 13370,
+        "catastrophizing": 12249,
+        "discounting the positive": 11914,
+        "black-and-white or polarized thinking / all or nothing thinking": 11439,
+        "jumping to conclusions: mind reading": 8821,
+        "none": 1898,
+        "should statements": 1289
+    },
+    "technique_normalization_collisions": {
+        "reality testing": {
+            "Reality Testing": 7789,
+            "Reality testing": 3
+        },
+        "alternative perspective": {
+            "Alternative Perspective": 8916,
+            "Alternative perspective": 3
+        },
+        "problem-solving skills training": {
+            "Problem-Solving Skills Training": 1108,
+            "Problem-solving Skills Training": 3
+        }
+    },
+    "pattern_normalization_collisions": {}
+}
